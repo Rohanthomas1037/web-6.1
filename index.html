@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Payroll Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      padding: 20px;
+    }
+    .container {
+      width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007BFF;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-left: 4px solid #007BFF;
+    }
+    .result p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Employee Payroll Calculator</h2>
+    <label>Basic Salary:</label>
+    <input type="number" id="basic" placeholder="Enter Basic Salary">
+
+    <label>HRA:</label>
+    <input type="number" id="hra" placeholder="Enter HRA">
+
+    <label>DA:</label>
+    <input type="number" id="da" placeholder="Enter DA">
+
+    <label>Incentives/Allowances:</label>
+    <input type="number" id="incentive" placeholder="Enter Incentives">
+
+    <button id="calculate">Calculate Salary</button>
+
+    <div class="result" id="result" style="display:none;">
+      <p><b>Gross Salary:</b> ₹<span id="gross"></span></p>
+      <p><b>Tax Amount:</b> ₹<span id="tax"></span></p>
+      <p><b>Net Salary:</b> ₹<span id="net"></span></p>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $("#calculate").click(function(){
+        let basic = parseFloat($("#basic").val()) || 0;
+        let hra = parseFloat($("#hra").val()) || 0;
+        let da = parseFloat($("#da").val()) || 0;
+        let incentive = parseFloat($("#incentive").val()) || 0;
+
+        // Gross Salary
+        let gross = basic + hra + da + incentive;
+
+        // Tax Calculation
+        let taxRate = 0;
+        if (gross > 80000) {
+          taxRate = 0.20;
+        } else if (gross > 60000) {
+          taxRate = 0.15;
+        } else if (gross > 40000) {
+          taxRate = 0.10;
+        } else if (gross > 20000) {
+          taxRate = 0.05;
+        }
+
+        let tax = gross * taxRate;
+        let net = gross - tax;
+
+        // Display result
+        $("#gross").text(gross.toFixed(2));
+        $("#tax").text(tax.toFixed(2));
+        $("#net").text(net.toFixed(2));
+        $("#result").show();
+      });
+    });
+  </script>
+</body>
+</html>
